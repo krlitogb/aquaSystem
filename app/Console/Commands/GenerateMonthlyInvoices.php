@@ -23,7 +23,14 @@ class GenerateMonthlyInvoices extends Command
 
         $this->info("Generando facturas para el período: {$periodStart->format('Y-m-d')} a {$periodEnd->format('Y-m-d')}");
 
-        $meters = Meter::with(['user', 'rateCategory', 'readings'])->get();
+        $meters = Meter::with([
+            'client.user',      // Carga el User a través de Client
+            'client',           // Por si se necesita información del cliente
+            'rateCategory',
+            'readings'
+        ])
+            ->whereHas('client')    // Solo medidores con cliente asignado
+            ->get();
         $invoiceNumber = 1;
 
         foreach ($meters as $meter) {
@@ -33,6 +40,8 @@ class GenerateMonthlyInvoices extends Command
                 continue;
             }
 
+            $user = $meter->client->user;
+
             $category = $meter->rateCategory;
             $total = 0;
             $readingStart = null;
@@ -40,6 +49,8 @@ class GenerateMonthlyInvoices extends Command
             $consumption = null;
             $unitPrice = 0;
             $fixedAmount = 0;
+
+
 
             if ($category->is_fixed_only) {
                 // Tarifa fija
@@ -71,7 +82,7 @@ class GenerateMonthlyInvoices extends Command
             }
 
             Invoice::create([
-                'user_id' => $meter->user_id,
+                'user_id' => $user->id,
                 'meter_id' => $meter->id,
                 'invoice_number' => 'FAC-' . $periodStart->format('Y-m') . '-' . str_pad($invoiceNumber++, 3, '0', STR_PAD_LEFT),
                 'period_start' => $periodStart,

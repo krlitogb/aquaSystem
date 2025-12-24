@@ -5,6 +5,8 @@ use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\Auth;
 use App\Http\Controllers\MeterController;
 use App\Http\Controllers\ReadingController;
+use App\Http\Controllers\ClientController;
+use App\Http\Controllers\ClientDashboardController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -22,7 +24,7 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:administrador'])->group(function () {
     Route::get('/admin', function () {
-        return '<h1>¡Panel de administración!</h1><p>Bienvenido, ' . Auth::user()->name . '.</p>';
+        return view('admin.dashboard');
     })->name('admin.dashboard');
 });
 
@@ -56,5 +58,18 @@ Route::middleware(['auth', 'role:administrador'])->group(function () {
     })->name('admin.invoices.index');
 });
 
+Route::middleware(['auth', 'role:administrador'])->group(function () {
+    Route::get('/admin/clients', [ClientController::class, 'index'])->name('admin.clients.index');
+    Route::get('/admin/clients/create', [ClientController::class, 'create'])->name('admin.clients.create');
+    Route::post('/admin/clients', [ClientController::class, 'store'])->name('admin.clients.store');
+});
+
+
+Route::middleware(['auth', 'role:cliente'])->group(function () {
+    Route::get('/client', [ClientDashboardController::class, 'index'])->name('client.dashboard');
+    Route::get('/client/invoices', [ClientDashboardController::class, 'invoices'])->name('client.invoices');
+    Route::get('/client/invoices/{invoice}/print', [ClientDashboardController::class, 'printInvoice'])
+        ->name('client.invoices.print');
+});
 
 require __DIR__ . '/auth.php';

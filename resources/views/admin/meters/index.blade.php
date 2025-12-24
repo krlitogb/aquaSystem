@@ -34,7 +34,9 @@
                     <tbody>
                         @foreach ($meters as $meter)
                             <tr class="hover:bg-slate-700  hover:text-black">
-                                <td class="py-2 px-4 border">{{ $meter->user->name ?? '—' }}</td>
+                                <td class="py-2 px-4 border">
+                                    {{ $meter->client->full_name ?? '—' }} - CI: {{ $meter->client->ci ?? '—' }}
+                                </td>
                                 <td class="py-2 px-4 border">{{ $meter->serial_number }}</td>
                                 <td class="py-2 px-4 border">{{ $meter->rateCategory->name ?? '—' }}</td>
                                 <td class="py-2 px-4 border">

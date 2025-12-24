@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('meters', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade');
+            $table->foreignId('client_id')->constrained()->onDelete('cascade');
             $table->string('serial_number')->unique();
             $table->boolean('is_fixed_rate')->default(true);
             $table->decimal('fixed_amount', 10, 2)->nullable();

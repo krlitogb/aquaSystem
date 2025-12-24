@@ -8,12 +8,12 @@
             <!-- Cliente -->
             <div class="mb-4">
                 <label for="user_id" class="block text-sm font-medium text-gray-400">Cliente</label>
-                <select name="user_id" id="user_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
+                <select name="client_id" id="client_id" class="mt-1 block w-full border-gray-300 rounded-md shadow-sm"
                     required>
                     <option value="">Seleccione un cliente</option>
                     @foreach ($clients as $client)
-                        <option value="{{ $client->id }}" {{ old('user_id') == $client->id ? 'selected' : '' }}>
-                            {{ $client->name }}
+                        <option value="{{ $client->id }}" {{ old('client_id') == $client->id ? 'selected' : '' }}>
+                            {{ $client->full_name }} (CI: {{ $client->ci }})
                         </option>
                     @endforeach
                 </select>

@@ -16,16 +16,18 @@ class Meter extends Model
      * @var array<int, string>
      */
     protected $fillable = [
-        'user_id',
+        'client_id',
         'rate_category_id',
         'serial_number',
         'is_fixed_rate',
         'fixed_amount',
     ];
 
-    public function user()
+    // 
+
+    public function client()
     {
-        return $this->belongsTo(User::class);
+        return $this->belongsTo(Client::class);
     }
 
     public function rateCategory()
